@@ -1,0 +1,45 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+@use 'sass:color';
+
+.listado-servicios { //que está en el index de cita
+    display: grid;
+    gap: 2rem;
+    @include m.tablet {
+        @include m.grid(2, 2rem);
+    }
+
+    .servicio { //que está en el app.js en mostrar servicios en el DIV
+        background-color: color.scale(v.$blanco, $lightness: -15% );
+        padding: 3rem;
+        border-radius: 1rem;
+        transition-property: transform; //busca transform
+        transition-duration: 300ms; //le añade un tiempo
+        text-align: center;
+
+        &.seleccionado {
+            background-color: v.$azul;
+            p {
+                color: v.$blanco;
+            }
+        }
+
+        &:hover {
+            transform: scale(1.1); //cambia el tamaño para resaltar
+        }
+
+        p {
+            color: v.$negro;
+            margin: 0 0 calc(v.$separacion / 4) 0;
+            font-weight: v.$bold;
+        }
+        .precio-servicio {
+            color: v.$azul;
+            font-weight: v.$bold;
+            font-size: 3rem;
+            margin: 0;
+
+        }
+        
+    }
+}
